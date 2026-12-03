@@ -1,0 +1,732 @@
+/* ---------- Fat Lab ----------
+   A showcase of our own products. Four cards sit in a row; the chosen one lifts out in its own colour
+   with its logo on a plate above it, and the others stay quiet. Below 861px the chosen card goes on
+   top and the other three become small tiles beneath it. */
+
+.page-lab .page-header {
+  padding-bottom: 28px;
+}
+
+.lab-header h1 {
+  margin-bottom: 8px;
+}
+
+.lab-sub {
+  margin: 0 auto 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 700;
+  color: var(--teal-darkest);
+}
+
+.lab-intro {
+  max-width: 62ch;
+  margin: 0 auto;
+}
+
+.lab {
+  padding: 0 0 130px;
+}
+
+.container--lab {
+  max-width: 1280px;
+}
+
+/* ================= The stage ================= */
+
+.lab-stage {
+  --card: #06127a;
+  --text: #06127a;
+  --bg: #caf0eb;
+  position: relative;
+  height: 780px;
+  border-radius: 32px;
+  background-color: var(--bg);
+  box-shadow: 0 50px 90px -60px rgba(6, 35, 29, 0.55);
+  transition: background-color 0.7s ease;
+}
+
+/* each product tints the whole stage: its own colour, softened with the site's cream */
+.lab-stage[data-active="gogo"] {
+  --card: #06127a;
+  --text: #06127a;
+  --bg: #caf0eb;
+}
+
+.lab-stage[data-active="maxx"] {
+  --card: #0a0b2a;
+  --text: #0a0b2a;
+  --bg: #ece0ee;
+}
+
+.lab-stage[data-active="zha"] {
+  --card: #0b5bd9;
+  --text: #0a56c0;
+  --bg: #d3e2ec;
+}
+
+.lab-stage[data-active="zotto"] {
+  --card: #cf3109;
+  --text: #cf3109;
+  --bg: #ffdcc0;
+}
+
+.lab-bar {
+  position: absolute;
+  top: 28px;
+  left: 40px;
+  right: 40px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.lab-brand {
+  font-weight: 700;
+  color: var(--teal-darkest);
+}
+
+.lab-count b {
+  color: var(--teal-darkest);
+}
+
+/* ================= The words for the chosen product ================= */
+
+.lab-copies {
+  position: absolute;
+  top: 84px;
+  z-index: 2;
+  width: min(580px, 54%);
+}
+
+.lab-stage[data-side="right"] .lab-copies {
+  right: 44px;
+  text-align: right;
+}
+
+.lab-stage[data-side="left"] .lab-copies {
+  left: 44px;
+  text-align: left;
+}
+
+/* the two middle cards reach further across the stage, so the words get a narrower column beside them */
+.lab-stage[data-i="1"] .lab-copies,
+.lab-stage[data-i="2"] .lab-copies {
+  width: min(580px, calc(47% - 70px));
+}
+
+.lab-copy {
+  display: none;
+}
+
+.lab-copy.is-active {
+  display: block;
+  animation: lab-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.lab-headline {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.lab-desc {
+  margin: 0 0 18px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.lab-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-stage[data-side="right"] .lab-tags {
+  justify-content: flex-end;
+}
+
+.lab-tags li {
+  padding: 5px 12px;
+  border: 1px solid rgba(6, 35, 29, 0.16);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--teal-darkest);
+}
+
+/* ================= The cards ================= */
+
+.lab-cards {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: -46px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+}
+
+.lab-card {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  height: 292px;
+  padding: 104px 22px 22px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  transition: flex-grow 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+.lab-card:not(.is-active):hover {
+  background: rgba(255, 255, 255, 0.92);
+  transform: translateY(-6px);
+}
+
+.lab-card.is-active {
+  flex-grow: 1.6;
+  height: 486px;
+  padding: 100px 28px 28px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 55%),
+    var(--card);
+  box-shadow: 0 50px 70px -38px var(--card);
+  color: #ffffff;
+}
+
+/* tapping a quiet card chooses it */
+.lab-pick {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lab-pick:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.lab-card.is-active .lab-pick {
+  display: none;
+}
+
+/* the logo plate: a small badge on a quiet card, a big one lifted above the chosen card */
+.lab-plate {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 12px 16px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px -14px rgba(6, 35, 29, 0.4);
+  transition: top 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), left 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), padding 0.65s ease, border-radius 0.65s ease, box-shadow 0.65s ease;
+}
+
+.lab-plate img {
+  display: block;
+  width: auto;
+  max-width: 130px;
+  height: calc(var(--lh) * 0.56);
+  transition: height 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lab-card.is-active .lab-plate {
+  top: -64px;
+  left: 50%;
+  padding: 18px 26px;
+  border-radius: 30px;
+  box-shadow: 0 28px 44px -18px rgba(0, 0, 0, 0.5);
+  transform: translateX(-50%);
+}
+
+.lab-card.is-active .lab-plate img {
+  max-width: 210px;
+  height: var(--lh);
+}
+
+.lab-arrow {
+  position: absolute;
+  top: 16px;
+  z-index: 5;
+  display: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.lab-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.lab-arrow--prev {
+  left: 14px;
+}
+
+.lab-arrow--next {
+  right: 14px;
+}
+
+.lab-arrow:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.08);
+}
+
+.lab-arrow:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.lab-card.is-active .lab-arrow {
+  display: grid;
+}
+
+.lab-name {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: inherit;
+}
+
+.lab-card.is-active .lab-name {
+  font-size: 2rem;
+}
+
+.lab-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.lab-status::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e8a317;
+}
+
+.lab-status.is-soon::before {
+  background: #2f9e5b;
+}
+
+.lab-card.is-active .lab-status {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.lab-line {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.lab-card.is-active .lab-line {
+  display: none;
+}
+
+/* the three facts, shown on the chosen card only */
+.lab-rows {
+  display: none;
+  margin: 22px 0 0;
+}
+
+.lab-card.is-active .lab-rows {
+  display: block;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.lab-rows > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.lab-rows dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.lab-rows dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.lab-cta {
+  display: none;
+  align-self: stretch;
+  margin-top: auto;
+  padding: 15px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-decoration: none;
+  color: var(--card);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lab-card.is-active .lab-cta {
+  display: block;
+}
+
+.lab-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 24px -12px rgba(0, 0, 0, 0.5);
+}
+
+.lab-cta:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@keyframes lab-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= The waitlist box ================= */
+
+.lab-dialog {
+  width: min(420px, calc(100% - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 26px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 40px 90px -30px rgba(6, 35, 29, 0.7);
+}
+
+.lab-dialog::backdrop {
+  background: rgba(6, 35, 29, 0.55);
+}
+
+.lab-form,
+.lab-done {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 32px 28px 26px;
+}
+
+.lab-done {
+  justify-items: center;
+  text-align: center;
+}
+
+.lab-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.lab-close:hover {
+  background: var(--mint);
+}
+
+.lab-dialog-eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.lab-form h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--teal-darkest);
+}
+
+.lab-dialog-text {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.lab-form input[type="email"] {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  color: var(--ink);
+  background: #ffffff;
+}
+
+.lab-form input[type="email"]:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(7, 102, 83, 0.14);
+}
+
+.lab-error {
+  min-height: 1.3em;
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #b3401f;
+}
+
+.lab-fine {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+/* ================= Narrower screens ================= */
+
+@media (max-width: 1100px) {
+  .lab-stage {
+    height: 870px;
+  }
+
+  .lab-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .lab-cards {
+    left: 28px;
+    right: 28px;
+    gap: 16px;
+  }
+
+  .lab-card {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .lab-card.is-active {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .lab-copies {
+    width: min(520px, 56%);
+  }
+}
+
+@media (min-width: 861px) and (max-width: 960px) {
+  .lab-stage {
+    height: 930px;
+  }
+}
+
+/* phones and small tablets: the chosen card on top, the others as small tiles below it */
+@media (max-width: 860px) {
+  .lab {
+    padding-bottom: 70px;
+  }
+
+  .lab-stage {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 18px 14px 26px;
+    border-radius: 26px;
+  }
+
+  .lab-bar {
+    position: static;
+    order: 0;
+    margin: 4px 6px 0;
+  }
+
+  .lab-cards {
+    position: static;
+    order: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 78px;
+  }
+
+  .lab-copies {
+    position: static;
+    order: 2;
+    width: auto;
+    margin: 28px 6px 0;
+  }
+
+  .lab-stage[data-side="right"] .lab-copies,
+  .lab-stage[data-side="left"] .lab-copies {
+    right: auto;
+    left: auto;
+    text-align: left;
+  }
+
+  .lab-stage[data-side="right"] .lab-tags {
+    justify-content: flex-start;
+  }
+
+  .lab-card {
+    flex: none;
+    height: auto;
+    padding: 12px 10px 12px;
+    border-radius: 18px;
+    transition: background 0.3s ease;
+  }
+
+  .lab-card:not(.is-active):hover {
+    transform: none;
+  }
+
+  /* the chosen card spans the whole row and goes first */
+  .lab-card.is-active {
+    grid-column: 1 / -1;
+    order: -1;
+    height: auto;
+    padding: 76px 22px 24px;
+    border-radius: 26px;
+  }
+
+  .lab-card:not(.is-active) .lab-status,
+  .lab-card:not(.is-active) .lab-line {
+    display: none;
+  }
+
+  /* quiet tiles: a small logo plate, then the name */
+  .lab-plate {
+    position: static;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    transition: none;
+  }
+
+  .lab-plate img {
+    max-width: 100%;
+    height: calc(var(--lh) * 0.4);
+    max-height: 38px;
+    transition: none;
+  }
+
+  .lab-card.is-active .lab-plate {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    margin: 0;
+    padding: 14px 20px;
+    border-radius: 24px;
+    transform: translateX(-50%);
+  }
+
+  .lab-card.is-active .lab-plate img {
+    max-width: 180px;
+    height: calc(var(--lh) * 0.85);
+  }
+
+  .lab-name {
+    font-size: 1.05rem;
+  }
+
+  .lab-card.is-active .lab-name {
+    font-size: 1.75rem;
+  }
+
+  .lab-cta {
+    margin-top: 22px;
+  }
+
+  .lab-headline {
+    font-size: clamp(1.6rem, 6.4vw, 2.1rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .lab-card {
+    padding: 10px 8px;
+  }
+
+  .lab-card.is-active {
+    padding: 70px 18px 22px;
+  }
+
+  .lab-plate {
+    padding: 7px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-card,
+  .lab-plate,
+  .lab-plate img {
+    transition: none;
+  }
+
+  .lab-copy.is-active {
+    animation: none;
+  }
+}
